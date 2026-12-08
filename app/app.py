@@ -3,20 +3,29 @@ import pickle
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder, StandardScaler
 
-app = Flask(__name__)
+import os
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(APP_DIR, 'templates'),
+    static_folder=os.path.join(APP_DIR, 'static')
+)
 
 # Load the pre-trained model
-model_filename1 = 'models/random_forest_model.pkl'
+model_filename1 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models', 'random_forest_model.pkl')
 with open(model_filename1, 'rb') as file:
     model_random = pickle.load(file)
 
 # Load the label encoders
-model_filename2 = 'models/label_encoder.pkl'
+model_filename2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models', 'label_encoder.pkl')
 with open(model_filename2, 'rb') as f:
     label_encoders = pickle.load(f)
 
 # Load the standard scaler
-model_filename3 = 'models/standard_scaler.pkl'
+model_filename3 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models', 'standard_scaler.pkl')
 with open(model_filename3, 'rb') as f:
     scaler = pickle.load(f)
 

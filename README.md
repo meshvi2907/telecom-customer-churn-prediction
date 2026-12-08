@@ -1,81 +1,89 @@
+# Telecom Customer Churn Prediction
 
-# Telecom-customer-churn-prediction
-
-A Flask web application for predicting whether a telecom customer is likely to churn based on customer usage, service plans, and account information.
+A machine learning web application that predicts whether a telecom customer is likely to leave a service based on customer usage, account details, and service plans.
 
 ## Project Overview
 
-This project uses a pre-trained Random Forest classification model to predict customer churn. Users can enter telecom customer details through a web interface, and the application provides a prediction of whether the customer is likely to leave the service.
+This project uses a pre-trained Random Forest classification model to predict customer churn. Users can enter customer information through a Flask-based web interface and receive a churn prediction.
 
-The project also includes data analysis, model development, Jupyter Notebook, and Power BI reports for customer churn analysis.
+The project also includes the original dataset, processed data, saved machine learning models, and a Jupyter Notebook for data analysis and model development.
 
-## Folder Structure
+## Features
 
-- app/ - Main Flask application directory
-   - app.py.py - Flask application script
-   - models/ - Saved model and preprocessing objects
-   - templates/ - HTML templates for the web UI
-   - static/ - Static files such as CSS
-- data/ - Raw and processed dataset files
-- notebook/ - Jupyter notebook for model exploration and development
-- requirements.txt - Python dependencies
+- Customer churn prediction using a Random Forest model
+- Interactive Flask web application
+- Saved machine learning and preprocessing models
+- Customer data analysis and visualization
+- Jupyter Notebook for model development
+- Organized dataset structure
 
+## Project Structure
+
+```text
+telecom-customer-churn-prediction/
+├── app/
+│   ├── models/
+│   ├── static/
+│   ├── templates/
+│   └── app.py
+├── assets/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── notebook/
+├── static/
+├── templates/
+├── README.md
+└── requirements.txt
 ## Requirements
 
-- Python 3.10+ (recommended)
+- Python 3.10 or above
 - Packages listed in `requirements.txt`
 
 ## Installation
 
-1. Create a virtual environment (recommended):
+1. Clone the repository:
+
+```bash
+git clone https://github.com/meshvi2907/telecom-customer-churn-prediction.git
+cd telecom-customer-churn-prediction
+```
+
+2. Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-2. Activate the virtual environment:
+3. Activate the environment on Windows PowerShell:
 
-- Windows PowerShell:
-
-```bash
+```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-- Windows Command Prompt:
+4. Install dependencies:
 
 ```bash
-venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
 ```
 
-3. Install dependencies:
+## Run the Application
+
+From the project root directory, execute:
 
 ```bash
-pip install -r requirements.txt
+python app/app.py
 ```
 
-## Running the App
-
-1. Navigate to the app directory:
-
-```bash
-cd app
-```
-
-2. Run the Flask application:
-
-```bash
-python app.py
-```
-
-3. Open your browser and go to:
+Open your browser and visit:
 
 ```text
 http://127.0.0.1:5000/
 ```
 
-## Using the App
+## Customer Input Features
 
-On the web page, fill in the following customer details:
+The application accepts the following customer details:
 
 - International Plan
 - Voice Mail Plan
@@ -91,16 +99,22 @@ On the web page, fill in the following customer details:
 - Total International Calls
 - Customer Service Calls
 
-Click **Predict** to see whether the model estimates that the customer will churn or not.
+Click the **Predict** button to get the churn prediction.
 
-## Notes
+## Machine Learning Models
 
-- The application uses random_forest_model.pkl in app/models/.
-- Categorical features are encoded with the saved label_encoder.pkl.
-- Numeric values are scaled using standard_scaler.pkl before prediction.
+The application uses the following saved files:
 
-## Optional Improvements
+- `random_forest_model.pkl` - Trained Random Forest model
+- `label_encoder.pkl` - Categorical feature encoding
+- `standard_scaler.pkl` - Numerical feature scaling
+- `neural_network_model.keras` - Saved neural network model
+- `neural_network_model.json` - Neural network architecture
 
-- Add input validation for numeric fields.
-- Expose model performance metrics and explanation details.
-- Use a production-ready WSGI server for deployment.
+## Dataset
+
+The `data/` directory contains the original telecom customer dataset, raw training and testing data, and processed training and testing datasets.
+
+## License
+
+This project is available for educational and learning purposes.
